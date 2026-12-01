@@ -1009,6 +1009,14 @@ table.data-table td.hi{color:var(--text);font-weight:700;}
 .lb-nm{font-weight:800;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .lb-sub{font-size:12.5px;color:#b7cde4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .lb-you{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:10px;letter-spacing:.8px;background:var(--circuit-bright);color:#05281c;border-radius:8px;padding:1px 6px;vertical-align:middle;}
+.lb-tix{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:10px;letter-spacing:.6px;background:rgba(62,214,160,.16);color:#3ed6a0;border:1px solid rgba(62,214,160,.5);border-radius:8px;padding:0 6px;vertical-align:middle;white-space:nowrap;}
+.lb-prog{margin:8px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(10,36,64,.72);border:1px solid rgba(255,255,255,.14);color:#fff8ea;font-size:13px;}
+.lb-prog .lbp-row{display:flex;align-items:center;gap:10px;margin-top:6px;}
+.lb-prog .lbp-lbl{min-width:92px;font-family:var(--mono);font-size:11px;color:#a9c6df;}
+.lb-prog .lbp-bar{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;}
+.lb-prog .lbp-bar i{display:block;height:100%;background:#3ed6a0;border-radius:6px;}
+.lb-prog .lbp-n{min-width:64px;text-align:right;font-family:var(--mono);font-size:12px;}
+.lb-prog .lbp-note{margin-top:6px;font-size:11px;color:#a9c6df;line-height:1.4;}
 .lb-tier{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.6px;padding:3px 10px;border-radius:12px;border:1px solid;white-space:nowrap;}
 .lb-tier.t-utama{color:#ffd166;border-color:rgba(255,209,102,.6);background:rgba(255,209,102,.12);}
 .lb-tier.t-madya{color:#b9d6f2;border-color:rgba(185,214,242,.5);background:rgba(185,214,242,.1);}
@@ -2820,10 +2828,15 @@ table.data-table td.hi{color:var(--text);font-weight:700;}
           <button type="button" id="lb-seg-nas" class="active" onclick="setLbScope_('nas')">Nasional</button>
           <button type="button" id="lb-seg-sek" onclick="setLbScope_('sek')">Sekolahku</button>
         </div>
+        <div class="lb-seg" role="group" aria-label="Filter tiket praktik">
+          <button type="button" id="lb-tix-all" class="active" onclick="setLbTix_(false)">Semua</button>
+          <button type="button" id="lb-tix-on" onclick="setLbTix_(true)">Bertiket &#10003;</button>
+        </div>
         <button type="button" class="lb-refresh" id="lb-refresh-btn" onclick="loadLeaderboard()">&#8635; Muat ulang</button>
       </div>
     </div>
     <div id="lb-me" class="lb-me" style="display:none;"></div>
+    <div id="lb-prog" class="lb-prog" style="display:none;"></div>
     <div class="lb-body" id="lb-body">
       <div class="lb-left">
         <div class="lb-sec">TOP 3</div>
@@ -2972,6 +2985,7 @@ table.data-table td.hi{color:var(--text);font-weight:700;}
       <label class="gd-f gd-q">Cari siswa<input type="search" id="gd-q" placeholder="&#128269; Nama siswa..." autocomplete="off" oninput="guruFilterChange_()"></label>
       <label class="gd-f">Kelas<select id="gd-kelas" onchange="guruFilterChange_()"><option value="">Semua kelas</option></select></label>
       <label class="gd-f" id="gd-f-tahap">Tahap<select id="gd-tahap" onchange="guruFilterChange_()"><option value="">Semua tahap</option></select></label>
+      <label class="gd-f" id="gd-f-tiket">Tiket<select id="gd-tiket" onchange="guruFilterChange_()"><option value="">Semua</option><option value="ya">Sudah bertiket</option><option value="belum">Belum bertiket</option></select></label>
       <label class="gd-f" id="gd-f-tahapuj" style="display:none;">Tahap<select id="ujg-tahap" onchange="guruFilterChange_()"><option value="">Pemula + Mahir</option><option value="pemula">Pemula saja</option><option value="mahir">Mahir saja</option></select></label>
       <label class="gd-f" id="gd-f-kode" style="display:none;">Kode ujian<select id="ujg-filter" onchange="guruFilterChange_()"><option value="">Semua kode</option></select></label>
       <label class="gd-f">Urutkan<select id="gd-sort" onchange="guruFilterChange_()"><option value="nama">Nama A&ndash;Z</option><option value="skor">Nilai tertinggi</option><option value="baru">Terbaru</option></select></label>
@@ -4127,6 +4141,7 @@ async function sendResultToSheet(tahap){
   let ok = false, err = '';
   try{ ok = await postResult_(payload); }catch(e){ ok = false; err = String((e && e.message) || e); }
   noteSend_(tahap, ok, err);
+  if(!ok && err==='pin-konflik'){ const p3 = lsGetObj_(PENDING_RESULT_KEY_); delete p3[key]; lsSetObj_(PENDING_RESULT_KEY_, p3); }   // ditolak permanen: jangan dicoba ulang terus
   if(ok){
     const p2 = lsGetObj_(PENDING_RESULT_KEY_); delete p2[key]; lsSetObj_(PENDING_RESULT_KEY_, p2);
     const sent = lsGetObj_(SENT_RESULT_KEY_); sent[key] = tahap; lsSetObj_(SENT_RESULT_KEY_, sent);
@@ -4139,6 +4154,7 @@ async function flushPendingResult_(){
   for(const key of Object.keys(pend)){
     let ok=false, err=''; try{ ok = await postResult_(pend[key]); }catch(e){ err = String((e && e.message) || e); }
     noteSend_(pend[key].tahap, ok, err);
+    if(!ok && err==='pin-konflik'){ const cur0 = lsGetObj_(PENDING_RESULT_KEY_); delete cur0[key]; lsSetObj_(PENDING_RESULT_KEY_, cur0); continue; }
     if(ok){
       const cur = lsGetObj_(PENDING_RESULT_KEY_); delete cur[key]; lsSetObj_(PENDING_RESULT_KEY_, cur);
       const sent = lsGetObj_(SENT_RESULT_KEY_); sent[key] = pend[key].tahap; lsSetObj_(SENT_RESULT_KEY_, sent);
@@ -4334,10 +4350,40 @@ function canonSekolah_(v){
   try{ if(typeof SEKOLAH_LIST!=='undefined'){ for(const n of SEKOLAH_LIST){ if(schoolKey_(n)===k) return n; } } }catch(e){}
   return k.toUpperCase();
 }
+let lbOnlyTix_ = false, lbProg_ = null;
+function setLbTix_(on){
+  lbOnlyTix_ = !!on; lbPage_ = 0;
+  document.getElementById('lb-tix-all').classList.toggle('active', !lbOnlyTix_);
+  document.getElementById('lb-tix-on').classList.toggle('active', lbOnlyTix_);
+  if(lbRows_.length || !lbLoading_) renderLeaderboard_();
+}
+function lbTixBadge_(r){ return r && r.Bertiket ? '<span class="lb-tix" title="Boleh praktik hardware">TIKET &#10003;</span>' : ''; }
+/* Kartu progres tiket: sekolah + kelasmu (agregat dari server, tanpa nama siswa) */
+function renderLbProg_(){
+  const el = document.getElementById('lb-prog'); if(!el) return;
+  const p = lbProg_;
+  if(!p || !p.total){ el.style.display='none'; el.innerHTML=''; return; }
+  const bar = (lbl,done,tot)=>{ const pct = tot? Math.round(done*100/tot) : 0;
+    return '<div class="lbp-row"><span class="lbp-lbl">'+escapeHtml_(lbl)+'</span><span class="lbp-bar"><i style="width:'+pct+'%"></i></span><span class="lbp-n">'+done+' / '+tot+'</span></div>'; };
+  const myK = String((S&&S.kelas)||'').toUpperCase().replace(/\s+/g,' ').trim();
+  const mine = myK ? (p.kelas||[]).find(k=>k.Kelas===myK) : null;
+  el.innerHTML = '<b>&#127915; Tiket praktik di sekolahmu</b>'+bar('Sekolah', p.bertiket, p.total)+(mine? bar('Kelas '+mine.Kelas, mine.bertiket, mine.total):'')+
+    '<div class="lbp-note">Tiket didapat setelah lulus Ujian Rakit PC tanpa kesalahan (kode dari gurumu). Angka hanya menghitung pemain yang terdaftar di gim ini.</div>';
+  el.style.display='block';
+}
 function lbNorm_(v){ return String(v==null?'':v).trim().toLowerCase(); }
+/* Samakan dengan maskNama_ di server: hanya kata TERAKHIR disamarkan.
+   "Desi Eka Putri" -> "Desi Eka P***"; satu kata "Budi" -> "Bud***" */
+function maskNama_(v){
+  const parts = String(v==null?'':v).trim().split(/\s+/).filter(Boolean);
+  if(!parts.length) return '';
+  if(parts.length === 1){ const w = parts[0]; return w.slice(0, Math.min(3, w.length)) + '***'; }
+  const last = parts.pop();
+  return parts.join(' ') + ' ' + last.charAt(0).toUpperCase() + '***';
+}
 function lbInitials_(n){ const p=String(n||'?').trim().split(/\s+/); return ((p[0]||'?').charAt(0)+(p[1]?p[1].charAt(0):'')).toUpperCase(); }
 function lbTierCls_(t){ t=String(t||'').toUpperCase(); return t==='UTAMA'?'t-utama':(t==='MADYA'?'t-madya':'t-junior'); }
-function lbIsMe_(r){ return !!(S && S.playerName && lbNorm_(r.Nama)===lbNorm_(S.playerName) && schoolKey_(r.Sekolah)===schoolKey_(S.sekolah)); }
+function lbIsMe_(r){ return !!(S && S.playerName && (lbNorm_(r.Nama)===lbNorm_(maskNama_(S.playerName)) || lbNorm_(r.Nama)===lbNorm_(S.playerName)) && schoolKey_(r.Sekolah)===schoolKey_(S.sekolah)); }
 function lbShowEmpty_(ico, title, text, retry, extraHtml){
   const el = document.getElementById('lb-empty');
   el.innerHTML = '<div class="lb-empty-ico">'+ico+'</div><h3>'+escapeHtml_(title)+'</h3><p>'+escapeHtml_(text)+'</p>'+
@@ -4396,13 +4442,14 @@ async function loadLeaderboard(){
     }
     // Kirim dulu hasilmu yang belum tercatat, supaya langsung ikut terhitung
     try{ await flushPendingResult_(); await syncMyResult_(); await syncAllLocalAccounts_(); }catch(e){}
-    const res = await apiGet_({mode:'leaderboard', limit:100});
+    const res = await apiGet_({mode:'leaderboard', limit:100, sekolah:(S&&S.sekolah)||''});
     if(!res || !res.ok){
       const map = {'unauthorized':'Kode akses server tidak cocok. Minta guru/admin memeriksa pengaturan server.'};
       lbClear_(); lbShowEmpty_('&#9888;&#65039;','Gagal memuat papan peringkat', (res && map[res.error]) || 'Periksa koneksi internetmu, lalu coba lagi.', true);
       return;
     }
     lbServerCount_ = (res.data||[]).length;
+    lbProg_ = res.progres || null;
     lbRows_ = (res.data||[]).map(r=>Object.assign({}, r, {_skor: lbScore_(r)}))
       .filter(r=>r._skor>0 && r.Nama)
       .sort((a,b)=> b._skor-a._skor || (Number(b.XP)||0)-(Number(a.XP)||0) || (Number(b.Omzet)||0)-(Number(a.Omzet)||0));
@@ -4421,7 +4468,9 @@ function renderLeaderboard_(){
   lbClear_();
   const mySekolah = schoolKey_(S && S.sekolah);
   const all = lbRows_;
-  const rows = lbScope_==='sek' ? all.filter(r=>schoolKey_(r.Sekolah)===mySekolah) : all;
+  const rowsScope = lbScope_==='sek' ? all.filter(r=>schoolKey_(r.Sekolah)===mySekolah) : all;
+  const rows = lbOnlyTix_ ? rowsScope.filter(r=>r.Bertiket) : rowsScope;
+  renderLbProg_();
 
   // Kartu "posisimu" (selalu dihitung dari peringkat nasional)
   const meEl = document.getElementById('lb-me');
@@ -4432,7 +4481,7 @@ function renderLeaderboard_(){
     meEl.style.display='flex';
   } else if(myIdx>=0){
     meEl.className='lb-me';
-    meEl.innerHTML = '<span class="lb-me-rank">#'+(myIdx+1)+'</span><span>Posisimu di peringkat nasional, dari '+all.length+' peserta. Skor <b>'+all[myIdx]._skor+'</b>.</span>';
+    meEl.innerHTML = '<span class="lb-me-rank">#'+(myIdx+1)+'</span><span>Posisimu di peringkat nasional, dari '+all.length+' peserta. Skor <b>'+all[myIdx]._skor+'</b>. '+(all[myIdx].Bertiket?'Status tiket: <b>Bertiket &#10003;</b> &mdash; kamu boleh praktik hardware.':'Status tiket: <b>belum bertiket</b> &mdash; lulus Ujian Rakit PC tanpa kesalahan untuk mendapatkannya.')+'</span>';
     meEl.style.display='flex';
   } else if(S && S.playerName){
     const has = !!S.certPin;
@@ -4449,7 +4498,8 @@ function renderLeaderboard_(){
   }
 
   if(rows.length===0){
-    if(lbScope_==='sek') lbShowEmpty_('&#127979;','Belum ada dari sekolahmu','Belum ada siswa dari sekolahmu di papan peringkat. Jadilah yang pertama!', false);
+    if(lbOnlyTix_) lbShowEmpty_('&#127915;','Belum ada yang bertiket','Belum ada siswa yang lulus Ujian Rakit PC tanpa kesalahan di cakupan ini.', false);
+    else if(lbScope_==='sek') lbShowEmpty_('&#127979;','Belum ada dari sekolahmu','Belum ada siswa dari sekolahmu di papan peringkat. Jadilah yang pertama!', false);
     else lbShowEmpty_('&#127942;','Belum ada peserta di papan peringkat','Nama muncul di sini setelah siswa lulus Uji Sertifikasi di Babak 1 Mode Cerita. Jadilah yang pertama!', false,
       '<div><button type="button" class="btn ghost" onclick="showLbDemo_()">Lihat contoh tampilan</button></div>'+lbDiagHtml_());
     return;
@@ -4463,7 +4513,7 @@ function renderLeaderboard_(){
     return '<div class="lb-pod p'+pos+(lbIsMe_(r)?' me':'')+'">'+
       '<div class="lb-pod-crown">'+(pos===1?'&#128081;':'')+'</div>'+
       '<div class="lb-pod-avatar">'+escapeHtml_(lbInitials_(r.Nama))+'</div>'+
-      '<div class="lb-pod-name" title="'+escapeHtml_(r.Nama)+'">'+escapeHtml_(r.Nama)+'</div>'+
+      '<div class="lb-pod-name" title="'+escapeHtml_(r.Nama)+'">'+escapeHtml_(r.Nama)+'</div>'+(r.Bertiket?'<div>'+lbTixBadge_(r)+'</div>':'')+
       '<div class="lb-pod-sch" title="'+escapeHtml_(r.Sekolah)+'">'+escapeHtml_(r.Sekolah||'-')+'</div>'+
       '<div class="lb-pod-score">'+r._skor+'</div>'+
       (Number(r.XP)?'<div class="lb-pod-xp">'+lbStars_(r)+'<b>'+(Number(r.XP)||0)+'</b> XP</div>':'')+
@@ -4483,7 +4533,7 @@ function renderLeaderboard_(){
       const place = lbLoc_(r);
       return '<div class="lb-row'+(lbIsMe_(r)?' me':'')+'">'+
         '<div class="lb-rk">'+(start+i+4)+'</div>'+
-        '<div style="min-width:0"><div class="lb-nm">'+escapeHtml_(r.Nama)+(lbIsMe_(r)?'<span class="lb-you">KAMU</span>':'')+'</div>'+
+        '<div style="min-width:0"><div class="lb-nm">'+escapeHtml_(r.Nama)+(lbIsMe_(r)?'<span class="lb-you">KAMU</span>':'')+lbTixBadge_(r)+'</div>'+
           '<div class="lb-sub">'+escapeHtml_(r.Sekolah||'-')+(place?' &middot; '+escapeHtml_(place):'')+(Number(r.XP)?' &middot; <span class="lb-xp">'+lbStars_(r)+'<b>'+(Number(r.XP)||0)+'</b> XP</span>':'')+'</div></div>'+
         '<span class="lb-tier '+lbTierCls_(r.Tier)+'">'+escapeHtml_(String(r.Tier||'JUNIOR').toUpperCase())+'</span>'+
         '<div class="lb-sc"><b>'+r._skor+'</b><span class="lb-bar"><i style="width:'+Math.min(100,r._skor)+'%"></i></span></div>'+
@@ -4656,7 +4706,7 @@ const GURU_COLS_ = {
     ['Omzet Cabang', r=>rupiah(Number(r.Omzet)||0)],
     ['Predikat', r=>escapeHtml_(r.PredikatAkhir||'-')],
     ['Tahap', r=>guruChip_(r.Tahap||'-', r.Tahap==='selesai'?'ok':'warn')],
-    ['Hardware', r=>guruHw_(r)?guruChip_('Boleh Praktik','ok'):'\u2014'],
+    ['Hardware', r=>guruHw_(r)?guruChip_('Boleh Praktik \u2713','ok'):guruChip_('Belum','warn')],
     ['Pemahaman', guruPmCell_]
   ],
   bebas:[
@@ -4704,6 +4754,7 @@ function guruApplyFilter_(){
   const f = guruFilt_();
   guruView_ = guruModeRows_(guruMode_).filter(r=>{
     if(f.tahap && String(r.Tahap||'').trim()!==f.tahap) return false;
+    if(guruMode_==='cerita'){ const tk=(document.getElementById('gd-tiket')||{}).value; if(tk==='ya' && !guruHw_(r)) return false; if(tk==='belum' && guruHw_(r)) return false; }
     return guruMatch_(r,f);
   }).sort(guruSorter_());
 }
@@ -4717,16 +4768,23 @@ function guruSetMode_(m){
   document.querySelectorAll('.gd2-tab').forEach(b=>b.classList.toggle('active', b.dataset.m===m));
   document.getElementById('gd-modehint').textContent = GURU_HINT_[m];
   const uj = m==='ujian', set=(id,show,d)=>{ document.getElementById(id).style.display = show?(d||''):'none'; };
-  set('gd-f-tahap', m==='cerita', 'flex'); set('gd-f-kode', uj, 'flex'); set('gd-f-tahapuj', uj, 'flex');
+  set('gd-f-tahap', m==='cerita', 'flex'); set('gd-f-tiket', m==='cerita', 'flex'); set('gd-f-kode', uj, 'flex'); set('gd-f-tahapuj', uj, 'flex');
   set('gd-selall', !uj); set('gd-del', !uj); set('gd-reload', uj); set('gd-demo', uj);
   set('gd-wrap-siswa', !uj); set('gd-wrap-ujian', uj); set('uj-panel', uj); set('ujg-ringkas', uj);
   document.getElementById('gd-sort').value = uj ? 'baru' : 'nama';
-  document.getElementById('gd-tahap').value = '';
+  document.getElementById('gd-tahap').value = ''; document.getElementById('gd-tiket').value = '';
   guruBuildFilters_(); renderGuru_();
 }
 function guruFilterChange_(){ guruSel_ = new Set(); guruPage_ = 0; renderGuru_(); }
-function guruResetFilter_(){ ['gd-q','gd-kelas','gd-tahap','gd-from','gd-to','ujg-filter'].forEach(id=>{ document.getElementById(id).value=''; }); guruFilterChange_(); }
-function guruHw_(r){ return (r.TiketHardware===true||r.TiketHardware==='TRUE'||r.TiketHardware==='LULUS'); }
+function guruResetFilter_(){ ['gd-q','gd-kelas','gd-tahap','gd-tiket','gd-from','gd-to','ujg-filter'].forEach(id=>{ document.getElementById(id).value=''; }); guruFilterChange_(); }
+/* Tiket praktik SAH = diverifikasi server dari HasilUjian (Kode Ujian guru, Salah = 0).
+   Server lama (tanpa field TiketTerverifikasi) -> pakai klaim lama TiketHardware sebagai cadangan. */
+function tiketSah_(r){
+  if(r && r.TiketTerverifikasi !== undefined && r.TiketTerverifikasi !== null && r.TiketTerverifikasi !== '')
+    return r.TiketTerverifikasi===true || r.TiketTerverifikasi==='TRUE' || r.TiketTerverifikasi==='true';
+  return !!r && (r.TiketHardware===true||r.TiketHardware==='TRUE'||r.TiketHardware==='LULUS');
+}
+function guruHw_(r){ return tiketSah_(r); }
 function guruExportAny_(){ if(guruMode_==='ujian') ujianExportCsv_(); else guruExport_(); }
 function guruPagerHtml_(pages){
   return pages>1 ? '<button type="button" class="lb-pg-btn" onclick="guruGo_(-1)"'+(guruPage_===0?' disabled':'')+'>&#8592; Sebelumnya</button><span class="lb-pg-info">Hal. '+(guruPage_+1)+' / '+pages+'</span><button type="button" class="lb-pg-btn" onclick="guruGo_(1)"'+(guruPage_>=pages-1?' disabled':'')+'>Selanjutnya &#8594;</button>' : '';
@@ -4744,7 +4802,7 @@ function renderGuru_(){
   const tbl = document.getElementById('guru-dash-table'), tbody = document.getElementById('guru-dash-tbody'), empty = document.getElementById('guru-dash-empty');
   const filtered = total!==guruModeRows_(guruMode_).length;
   document.getElementById('guru-dash-stats').innerHTML = guruMode_==='cerita'
-    ? guruStat_(total, 'Peserta'+(filtered?' (hasil filter)':''))+guruStat_(guruAvg_(rows,r=>r.SkorSertifikasi),'Rata-rata Skor Sertifikasi')+guruStat_(guruAvg_(rows,r=>r.RepScore),'Rata-rata Reputasi')+guruStat_(rows.filter(r=>r.Tahap==='selesai').length,'Selesai Cerita')+guruStat_(rows.filter(guruHw_).length,'Boleh Praktik Hardware')
+    ? guruStat_(total, 'Peserta'+(filtered?' (hasil filter)':''))+guruStat_(guruAvg_(rows,r=>r.SkorSertifikasi),'Rata-rata Skor Sertifikasi')+guruStat_(guruAvg_(rows,r=>r.RepScore),'Rata-rata Reputasi')+guruStat_(rows.filter(r=>r.Tahap==='selesai').length,'Selesai Cerita')+guruStat_(rows.filter(guruHw_).length,'Boleh Praktik Hardware')+guruStat_(rows.filter(r=>!guruHw_(r)).length,'Belum Bertiket')
     : guruStat_(total, 'Pemain'+(filtered?' (hasil filter)':''))+guruStat_(guruAvg_(rows,r=>r.XP),'Rata-rata XP')+guruStat_(rows.reduce((m,r)=>Math.max(m,Number(r.BintangTerbaik)||0),0)+' \u2605','Bintang Tertinggi')+guruStat_(guruAvg_(rows,r=>r.KesalahanRakitTerakhir),'Rata-rata Salah Rakit')+guruStat_(guruDur_(guruAvg_(rows,r=>r.DurasiRakitTerakhirDetik)),'Rata-rata Durasi Rakit');
   renderGuruWeak_(rows);
   const pages = Math.max(1, Math.ceil(total/GURU_PS));
@@ -5073,7 +5131,7 @@ function adRenderActiveFilter_(){
 }
 let adminSiswaSchool_ = '';   // filter sekolah persis (dipilih dari saran / daftar sekolah)
 function adNorm_(v){ return String(v==null?'':v).trim().toLowerCase(); }
-function adHwOk_(r){ return (r.TiketHardware===true||r.TiketHardware==='TRUE'||r.TiketHardware==='LULUS'); }
+function adHwOk_(r){ return tiketSah_(r); }
 function adSchools_(){
   const map = {};
   adminData_.siswa.forEach(r=>{
@@ -5146,7 +5204,7 @@ document.addEventListener('click', e=>{
 function adSiswaScore_(r){ return (Number(r.SkorSertifikasi)||0) + (Number(r.RepScore)||0); }
 function renderAdminSiswa_(){
   const rows0 = adminData_.siswa;
-  const hwOk = r=>(r.TiketHardware===true||r.TiketHardware==='TRUE'||r.TiketHardware==='LULUS');
+  const hwOk = r=>tiketSah_(r);
   const totalSekolah = new Set(rows0.map(r=>r.Sekolah).filter(Boolean)).size;
   document.getElementById('admin-siswa-stats').innerHTML =
     '<div class="ad-stat clickable'+(!adminSiswaSchool_&&!adminSiswaQuery_&&!adminSiswaHw_?' on':'')+'" role="button" tabindex="0" onclick="adminClearFilters_()" onkeydown="if(event.key===\'Enter\') adminClearFilters_()" title="Tampilkan semua peserta"><div class="val">'+rows0.length+'</div><div class="lbl">Total Peserta</div><div class="hint">ketuk untuk tampilkan semua</div></div>'+

@@ -1017,6 +1017,85 @@ table.data-table td.hi{color:var(--text);font-weight:700;}
 .lb-prog .lbp-bar i{display:block;height:100%;background:#3ed6a0;border-radius:6px;}
 .lb-prog .lbp-n{min-width:64px;text-align:right;font-family:var(--mono);font-size:12px;}
 .lb-prog .lbp-note{margin-top:6px;font-size:11px;color:#a9c6df;line-height:1.4;}
+#screen-praktik{max-width:none;width:100%;padding-left:12px;padding-right:12px;box-sizing:border-box;}
+#screen-praktik.active{position:absolute;inset:0;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
+#screen-praktik .topbar{max-width:none;}
+.prk-card{max-width:1100px;margin:10px auto;box-sizing:border-box;}
+.prk-tabs{display:flex;gap:4px;padding:3px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);}
+.prk-tabs button{flex:1;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--text-dim);font:600 14px var(--sans);cursor:pointer;}
+.prk-tabs button.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--copper-bright);}
+.prk-tabs em{font-style:normal;font-family:var(--mono);font-size:11px;opacity:.8;margin-left:4px;}
+.prk-grid{display:grid;grid-template-columns:2fr 1fr;gap:8px 10px;margin-bottom:8px;}
+.prk-grid .prk-wide{grid-column:1 / -1;}
+.prk-f{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--text-dim);min-width:0;}
+.prk-f input,.prk-f select,.prk-f textarea{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#fff;font-family:var(--sans);font-size:14px;max-width:100%;box-sizing:border-box;}
+.prk-f textarea{resize:vertical;}
+.prk-tk{margin:8px 0;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.4;}
+.prk-tk.ok{background:rgba(62,214,160,.12);border:1px solid var(--circuit);color:var(--circuit-bright);}
+.prk-tk.warn{background:rgba(255,190,80,.12);border:1px solid #d9a441;color:#ffd78a;}
+.prk-banner{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:rgba(91,141,255,.14);border:1px solid #5b8dff;color:#cfe0ff;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.prk-asp{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);}
+.prk-asp-h{display:flex;justify-content:space-between;gap:8px;font-size:14px;}
+.prk-asp-h span{font-family:var(--mono);font-size:12px;color:var(--copper-bright);}
+.prk-asp-p{font-size:11.5px;color:var(--text-dim);margin:2px 0 8px;}
+.prk-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.prk-o{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px;min-height:52px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);cursor:pointer;font-family:var(--sans);}
+.prk-o b{font:700 18px var(--mono);}
+.prk-o small{font-size:10px;color:var(--text-dim);text-align:center;line-height:1.15;}
+.prk-o.on{background:var(--copper-bright);color:#1b1206;border-color:var(--copper-bright);}
+.prk-o.on small{color:#3a2a10;}
+.prk-total{display:flex;align-items:baseline;gap:10px;margin:10px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);}
+.prk-total span{font-size:12px;color:var(--text-dim);} .prk-total b{font:700 28px var(--mono);} .prk-total em{font-style:normal;font-size:13px;}
+.prk-sec{margin:12px 0 6px;font:700 12px var(--mono);letter-spacing:.6px;color:var(--text-dim);text-transform:uppercase;}
+.prk-seg{display:flex;gap:6px;margin-bottom:6px;}
+.prk-seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font:600 14px var(--sans);cursor:pointer;}
+.prk-seg button.on{background:rgba(62,214,160,.18);border-color:var(--circuit);color:var(--circuit-bright);}
+.prk-seg button.on.bad{background:rgba(239,100,97,.18);border-color:var(--danger);color:var(--danger-bright);}
+.prk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;}
+.prk-chipbtn{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font:12.5px var(--sans);cursor:pointer;}
+.prk-chipbtn.on{background:rgba(239,100,97,.2);border-color:var(--danger);color:var(--danger-bright);}
+.prk-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.prk-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:10px 0;}
+.prk-sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 8px;}
+.prk-sumgrid .gd2-stat small{display:block;font-size:11px;color:var(--text-dim);margin-top:2px;}
+.prk-note{font-size:11.5px;color:var(--text-dim);margin:2px 0 8px;line-height:1.45;}
+.prk-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;}
+.prk-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:900px;}
+.prk-table th,.prk-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;}
+.prk-table th{font:700 11px var(--mono);color:var(--text-dim);background:rgba(0,0,0,.25);}
+.prk-table td.c,.prk-table th.c{text-align:center;}
+.prk-chip{display:inline-block;padding:1px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid;}
+.prk-chip.ok{color:var(--circuit-bright);border-color:var(--circuit);background:rgba(62,214,160,.1);}
+.prk-chip.warn{color:#ffd78a;border-color:#d9a441;background:rgba(255,190,80,.1);}
+.prk-chip.bad{color:var(--danger-bright);border-color:var(--danger);background:rgba(239,100,97,.1);}
+.prk-mini{padding:4px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font:12px var(--sans);cursor:pointer;margin-right:4px;}
+@media (max-width:640px){.prk-grid{grid-template-columns:1fr;}.prk-filters{grid-template-columns:1fr;}.prk-sumgrid{grid-template-columns:repeat(2,1fr);}}
+/* ---- area cetak (hanya tampil saat mencetak) ---- */
+#print-area{display:none;}
+#print-area,#print-area *{box-sizing:border-box;}
+#print-area{color:#000;background:#fff;font:11px/1.35 Arial,Helvetica,sans-serif;}
+#print-area h1{font:700 15px Arial,Helvetica,sans-serif;margin:0 0 2px;color:#000;}
+#print-area .prk-ph div{font-size:11px;color:#000;}
+.prk-pt{width:100%;border-collapse:collapse;margin:6px 0;}
+.prk-pt th,.prk-pt td{border:1px solid #000;padding:3px 5px;text-align:left;color:#000;background:#fff;vertical-align:middle;}
+.prk-pt th{background:#e6e6e6;font-weight:700;}
+.prk-pt .c{text-align:center;}
+#screen-ddresult.active{position:absolute;inset:0;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;box-sizing:border-box;}
+.prk-pt thead{display:table-header-group;}
+.prk-pt tr{page-break-inside:avoid;}
+.prk-nw{white-space:nowrap;}
+.prk-sheet{page-break-after:always;}
+.prk-sheet:last-child{page-break-after:auto;}
+.prk-sign{margin-top:16px;display:flex;justify-content:flex-end;}
+.prk-sign div{min-width:200px;text-align:left;}
+.prk-box{display:inline-block;width:12px;height:12px;border:1px solid #000;margin:0 4px -2px 0;background:#fff;}
+.prk-line{border-bottom:1px solid #000;height:20px;}
+.prk-kv{display:flex;gap:6px;margin:4px 0;} .prk-kv b{min-width:70px;} .prk-kv i{flex:1;border-bottom:1px dotted #000;font-style:normal;padding-left:4px;}
+@media print{
+  html,body{height:auto !important;overflow:visible !important;background:#fff !important;}
+  body.print-praktik > *:not(#print-area){display:none !important;}
+  body.print-praktik #print-area{display:block !important;}
+}
 .lb-tier{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.6px;padding:3px 10px;border-radius:12px;border:1px solid;white-space:nowrap;}
 .lb-tier.t-utama{color:#ffd166;border-color:rgba(255,209,102,.6);background:rgba(255,209,102,.12);}
 .lb-tier.t-madya{color:#b9d6f2;border-color:rgba(185,214,242,.5);background:rgba(185,214,242,.1);}
@@ -2816,6 +2895,65 @@ table.data-table td.hi{color:var(--text);font-weight:700;}
   </div>
 </div>
 
+<!-- ============ LEMBAR PENILAIAN PRAKTIK HARDWARE (khusus guru) ============ -->
+<div class="screen" id="screen-praktik">
+  <div class="topbar session-bar">
+    <span class="who">&#128203; Penilaian Praktik Hardware &middot; Guru: <b id="prk-who">-</b></span>
+    <button class="btn ghost" style="padding:6px 14px;font-size:12px;" onclick="showScreen('screen-guru-dashboard')">&#8592; Dashboard</button>
+  </div>
+  <div class="card prk-card">
+    <div class="prk-tabs" role="tablist">
+      <button type="button" id="prk-tab-nilai" class="on" onclick="prkTab_('nilai')">&#9997;&#65039; Nilai Siswa</button>
+      <button type="button" id="prk-tab-rekap" onclick="prkTab_('rekap')">&#128202; Rekap &amp; Cetak <em id="prk-cnt">0</em></button>
+    </div>
+    <div id="prk-msg" class="form-msg"></div>
+
+    <div id="prk-pane-nilai">
+      <div id="prk-edit-banner" class="prk-banner" style="display:none;"></div>
+      <div class="prk-grid">
+        <label class="prk-f">Judul sesi praktik<input type="text" id="prk-sesi" maxlength="60" value="Praktik Rakit PC" autocomplete="off"></label>
+        <label class="prk-f">Tanggal<input type="date" id="prk-tgl"></label>
+        <label class="prk-f prk-wide">Nama siswa<input type="text" id="prk-nama" list="prk-dl" maxlength="60" autocomplete="off" placeholder="Ketik atau pilih nama siswa..." oninput="prkNamaChange_()"><datalist id="prk-dl"></datalist></label>
+        <label class="prk-f prk-wide">Kelas<input type="text" id="prk-kelas" maxlength="30" autocomplete="off" placeholder="Contoh: X TKJ 1" oninput="this.dataset.auto='0'"></label>
+      </div>
+      <div id="prk-tiket"></div>
+      <div id="prk-alasan-wrap" style="display:none;"><label class="prk-f">Alasan menilai tanpa tiket (wajib)<textarea id="prk-alasan" maxlength="200" rows="2" placeholder="Contoh: belum sempat ujian karena jadwal bentrok"></textarea></label></div>
+      <div class="prk-sec">Penilaian aspek (1 = perlu bimbingan &hellip; 4 = sangat baik)</div>
+      <div id="prk-aspek"></div>
+      <div class="prk-total"><span>NILAI</span><b id="prk-total">&mdash;</b><em id="prk-pred"></em></div>
+      <div class="prk-sec">Kondisi hardware setelah praktik</div>
+      <div class="prk-seg">
+        <button type="button" id="prk-rusak-tidak" class="on" onclick="prkSetRusak_('tidak')">&#9989; Aman</button>
+        <button type="button" id="prk-rusak-ya" onclick="prkSetRusak_('ya')">&#9888;&#65039; Ada kerusakan</button>
+      </div>
+      <div id="prk-jenis" class="prk-chips" style="display:none;"></div>
+      <label class="prk-f">Catatan (opsional)<textarea id="prk-catatan" maxlength="300" rows="2"></textarea></label>
+      <div class="prk-actions">
+        <button type="button" class="btn" id="prk-save" onclick="prkSimpan_()">&#128190; Simpan nilai</button>
+        <button type="button" class="btn ghost" onclick="prkReset_()">Kosongkan form</button>
+      </div>
+    </div>
+
+    <div id="prk-pane-rekap" style="display:none;">
+      <div class="prk-sumgrid" id="prk-sum"></div>
+      <div class="prk-note" id="prk-sumnote"></div>
+      <div class="prk-filters">
+        <label class="prk-f">Cari nama<input type="search" id="prk-q" placeholder="Nama siswa..." oninput="prkRenderTable_()"></label>
+        <label class="prk-f">Kelas<select id="prk-fk" onchange="prkRenderTable_()"></select></label>
+        <label class="prk-f">Sesi<select id="prk-fs" onchange="prkRenderTable_()"></select></label>
+      </div>
+      <div class="prk-actions">
+        <button type="button" class="btn" onclick="prkCetakRekap_()">&#128424;&#65039; Cetak rekap</button>
+        <button type="button" class="btn ghost" onclick="prkCsv_()">&#11015;&#65039; Unduh CSV</button>
+        <button type="button" class="btn ghost" onclick="prkCetakKelas_()">&#128424;&#65039; Daftar nilai kelas (isi tangan)</button>
+        <button type="button" class="btn ghost" onclick="prkCetakLembar_()">&#128424;&#65039; Lembar per siswa</button>
+      </div>
+      <div class="prk-note">&ldquo;Daftar nilai kelas&rdquo; dan &ldquo;Lembar per siswa&rdquo; memakai kelas yang dipilih pada filter Kelas (daftar nama terisi otomatis). Lembar tanpa kelas terpilih dicetak 1 lembar kosong.</div>
+      <div class="prk-tablewrap"><table class="prk-table" id="prk-table"></table></div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ LEADERBOARD NASIONAL ============ -->
 <div class="screen" id="screen-leaderboard">
   <div class="screen-fullbleed-bg" style="background:linear-gradient(rgba(6,15,30,.42),rgba(6,15,30,.74)),url('images/mading.png') center/cover no-repeat;"></div>
@@ -2955,6 +3093,7 @@ table.data-table td.hi{color:var(--text);font-weight:700;}
     <div class="gd2-head">
       <h2>Rekap Siswa &mdash; Sekolah Saya</h2>
       <p>Hasil siswa dari sekolah yang sama dengan akun guru ini, dikirim otomatis dari gim. Pilih jenis nilai di bawah.</p>
+      <div style="margin:4px 0 10px;"><button type="button" class="btn" onclick="openPraktik_()">&#128203; Lembar Penilaian Praktik Hardware</button></div>
     </div>
     <div class="gd2-top">
     <div class="gd2-tabs" role="tablist">
@@ -3536,7 +3675,7 @@ table.data-table td.hi{color:var(--text);font-weight:700;}
 <div class="screen" id="screen-ddresult">
   <div class="topbar"><span>HASIL LEVEL</span><span></span></div>
   <div class="card" id="ddresult-body"></div>
-  <button class="btn primary" onclick="afterDDResult()">Lanjut</button>
+  <button class="btn primary" id="ddres-next" onclick="afterDDResult()">Lanjut</button>
 </div>
 
 <!-- ============ STOCK MANAGEMENT (Babak 3) ============ -->
@@ -4116,7 +4255,7 @@ function buildResultPayload_(tahap, st){
     nama:X.playerName||'', kelas:X.kelas||'', sekolah:X.sekolah||'',
     provinsi:X.provinsi||'', kota:X.kota||'', kecamatan:X.kecamatan||'',
     pin:X.certPin||'', certScore:X.certScore||0, certTier:X.certTier||'',
-    status:readiness.status, repScore:X.repScore||0, branchOmzet:X.branchOmzet||0,
+    status:readiness.status, repScore:X.repScore||0, branchOmzet:X.branchOmzet||0, branchLaba:(X.branchLaba==null?'':X.branchLaba), branchHari:X.branchHari||0, labaHarian:X.branchLabaHarian||'',
     hwPermit:X.hwPermit||false, hwPermitScore:X.hwPermitScore||0, hwPermitAt:X.hwPermitAt||'',
     predikatAkhir: (tahap==='selesai' || X.stage==='done') ? predikat : '', tahap: tahap,
     xpTotal:X.xpTotal||0, bintang:X.bestStars||0, lencana:(X.badgeIds||[]).join(','),
@@ -4595,6 +4734,306 @@ async function doGuruLogin(){
     setMsg_('guru-login-msg', map[res && res.error] || 'Gagal login. Coba lagi.', 'err');
   }
 }
+/* =====================================================================
+   LEMBAR PENILAIAN PRAKTIK HARDWARE (khusus guru)
+   Penilaian saat siswa memakai hardware SUNGGUHAN. Skor 1-4 per aspek dikirim ke
+   server; TOTAL dan PREDIKAT dihitung server. Rubrik diambil dari server (Code.gs).
+   Siswa tanpa tiket tetap boleh dinilai, tetapi alasan wajib dicatat.
+   ===================================================================== */
+const PRK = {aspek:[], skala:[], jenisRusak:[], siswa:[], rows:[], skor:{}, rusak:'tidak', jenisSel:[], editId:'', draftId:'', tab:'nilai', busy:false};
+const PRK_SHORT_ = ['K3','Pasang','Uji','Rapi','Mandiri'];
+const PRK_ERR_ = {
+  'alasan-wajib':'Siswa ini belum bertiket. Isi alasan menilai tanpa tiket.',
+  'jenis-wajib':'Pilih minimal satu jenis kerusakan.',
+  'data-tidak-lengkap':'Lengkapi nama siswa dan semua skor aspek (1\u20134).',
+  'forbidden':'Catatan ini milik sekolah lain.',
+  'tidak-ditemukan':'Catatan tidak ditemukan (mungkin sudah dihapus).',
+  'server-belum-disetel':'Server belum disetel.'
+};
+function prkNorm_(v){ return String(v==null?'':v).toLowerCase().replace(/\s+/g,' ').trim(); }
+function prkToday_(){ const d=new Date(), z=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+function prkNewId_(){ return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function prkMsg_(t,type){ setMsg_('prk-msg', t, type); }
+function prkTglIndo_(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||'')); return m ? m[3]+'/'+m[2]+'/'+m[1] : String(iso||''); }
+function prkHitung_(skor){
+  if(!PRK.aspek.length || PRK.aspek.some(a=>!skor[a.kode])) return null;
+  let t = 0; PRK.aspek.forEach(a=>{ t += a.bobot*skor[a.kode]/4; });
+  t = Math.round(t*10)/10;
+  return {total:t, predikat: t>=85?'Sangat Baik':t>=70?'Baik':t>=55?'Cukup':'Perlu Bimbingan'};
+}
+function prkPredCls_(p){ return (p==='Sangat Baik'||p==='Baik') ? 'ok' : (p==='Cukup' ? 'warn' : 'bad'); }
+
+async function openPraktik_(){
+  const session = getGuruSession();
+  if(!session || !session.token){ requireGuruLogin_(); return; }
+  showScreen('screen-praktik');
+  document.getElementById('prk-who').textContent = (session.nama||'-')+' \u00b7 '+(session.sekolah||'-');
+  const tg = document.getElementById('prk-tgl'); if(!tg.value) tg.value = prkToday_();
+  if(!PRK.draftId) PRK.draftId = prkNewId_();
+  prkMsg_('Memuat data...','ok');
+  const [a,b] = await Promise.all([apiPost_('praktikSiswa',{sessionToken:session.token}), apiPost_('praktikDaftar',{sessionToken:session.token})]);
+  if((a && a.error==='session-invalid') || (b && b.error==='session-invalid')){
+    setGuruSession(null); prkMsg_('Sesi login berakhir, silakan login ulang.','err'); setTimeout(()=>requireGuruLogin_(),1200); return;
+  }
+  if(!a || !a.ok || !b || !b.ok){ prkMsg_('Gagal memuat data. Pastikan Code.gs versi terbaru sudah di-deploy ulang, lalu coba lagi.','err'); return; }
+  PRK.aspek = a.aspek||[]; PRK.skala = a.skala||[]; PRK.jenisRusak = a.jenisRusak||[]; PRK.siswa = a.siswa||[]; PRK.rows = b.data||[];
+  prkMsg_('','');
+  prkBuildForm_(); prkRenderRekap_(); prkTab_(PRK.tab);
+}
+function prkTab_(t){
+  PRK.tab = t;
+  document.getElementById('prk-pane-nilai').style.display = t==='nilai' ? '' : 'none';
+  document.getElementById('prk-pane-rekap').style.display = t==='rekap' ? '' : 'none';
+  document.getElementById('prk-tab-nilai').classList.toggle('on', t==='nilai');
+  document.getElementById('prk-tab-rekap').classList.toggle('on', t==='rekap');
+}
+async function prkReloadRows_(){
+  const session = getGuruSession(); if(!session || !session.token) return;
+  const b = await apiPost_('praktikDaftar',{sessionToken:session.token});
+  if(b && b.ok){ PRK.rows = b.data||[]; prkRenderRekap_(); }
+}
+
+/* ---------- Form ---------- */
+function prkBuildForm_(){
+  document.getElementById('prk-dl').innerHTML = PRK.siswa.map(s=>'<option value="'+escapeHtml_(s.Nama)+'" label="'+escapeHtml_(s.Kelas+(s.Tiket?' \u2713 bertiket':''))+'"></option>').join('');
+  document.getElementById('prk-jenis').innerHTML = PRK.jenisRusak.map((j,i)=>'<button type="button" class="prk-chipbtn" id="prk-j'+i+'" onclick="prkToggleJenis_('+i+')">'+escapeHtml_(j)+'</button>').join('');
+  prkRenderAspek_(); prkRenderTiket_(); prkRenderJenis_();
+}
+function prkRenderAspek_(){
+  document.getElementById('prk-aspek').innerHTML = PRK.aspek.map(a=>{
+    const cur = PRK.skor[a.kode]||0;
+    return '<div class="prk-asp"><div class="prk-asp-h"><b>'+escapeHtml_(a.nama)+'</b><span>'+a.bobot+'%</span></div><div class="prk-asp-p">'+escapeHtml_(a.petunjuk)+'</div><div class="prk-opts">'+
+      [1,2,3,4].map(v=>'<button type="button" class="prk-o'+(cur===v?' on':'')+'" onclick="prkSetSkor_(\''+a.kode+'\','+v+')"><b>'+v+'</b><small>'+escapeHtml_(PRK.skala[v-1]||'')+'</small></button>').join('')+'</div></div>';
+  }).join('');
+  prkRenderTotal_();
+}
+function prkSetSkor_(k,v){ PRK.skor[k] = v; prkRenderAspek_(); }
+function prkRenderTotal_(){
+  const h = prkHitung_(PRK.skor);
+  document.getElementById('prk-total').textContent = h ? h.total : '\u2014';
+  const p = document.getElementById('prk-pred');
+  p.textContent = h ? h.predikat : 'nilai semua aspek untuk melihat total';
+  p.className = h ? 'prk-chip '+prkPredCls_(h.predikat) : '';
+}
+function prkFindSiswa_(nama){ const n = prkNorm_(nama); return n ? (PRK.siswa.find(s=>prkNorm_(s.Nama)===n) || null) : null; }
+function prkNamaChange_(){
+  const s = prkFindSiswa_(document.getElementById('prk-nama').value);
+  const kel = document.getElementById('prk-kelas');
+  if(s && s.Kelas && (!kel.value || kel.dataset.auto==='1')){ kel.value = s.Kelas; kel.dataset.auto = '1'; }
+  prkRenderTiket_();
+}
+function prkRenderTiket_(){
+  const nm = document.getElementById('prk-nama').value.trim();
+  const box = document.getElementById('prk-tiket'), wrap = document.getElementById('prk-alasan-wrap');
+  if(!nm){ box.innerHTML=''; wrap.style.display='none'; return; }
+  const s = prkFindSiswa_(nm);
+  if(s && s.Tiket){
+    box.innerHTML = '<div class="prk-tk ok">\u2705 <b>Bertiket</b> &mdash; lulus Ujian Rakit PC tanpa kesalahan. Boleh praktik hardware.</div>';
+    wrap.style.display = 'none'; return;
+  }
+  box.innerHTML = '<div class="prk-tk warn">\u26a0\ufe0f <b>'+(s?'Belum bertiket':'Nama tidak ada di daftar')+'</b> &mdash; '+
+    (s ? 'penilaian tetap bisa disimpan, tetapi alasan wajib dicatat.' : 'status tiket dicek ulang saat disimpan. Pastikan ejaan sama dengan akun siswa. Alasan wajib bila tidak bertiket.')+'</div>';
+  wrap.style.display = 'block';
+}
+function prkSetRusak_(v){
+  PRK.rusak = v; if(v!=='ya') PRK.jenisSel = [];
+  document.getElementById('prk-rusak-tidak').classList.toggle('on', v!=='ya');
+  document.getElementById('prk-rusak-ya').classList.toggle('on', v==='ya');
+  document.getElementById('prk-rusak-ya').classList.toggle('bad', v==='ya');
+  prkRenderJenis_();
+}
+function prkToggleJenis_(i){
+  const k = PRK.jenisSel.indexOf(i);
+  if(k>=0) PRK.jenisSel.splice(k,1); else PRK.jenisSel.push(i);
+  prkRenderJenis_();
+}
+function prkRenderJenis_(){
+  document.getElementById('prk-jenis').style.display = PRK.rusak==='ya' ? 'flex' : 'none';
+  PRK.jenisRusak.forEach((j,i)=>{ const b=document.getElementById('prk-j'+i); if(b) b.classList.toggle('on', PRK.jenisSel.indexOf(i)>=0); });
+}
+function prkReset_(){
+  PRK.skor = {}; PRK.rusak = 'tidak'; PRK.jenisSel = []; PRK.editId = ''; PRK.draftId = prkNewId_();
+  ['prk-nama','prk-kelas','prk-alasan','prk-catatan'].forEach(id=>{ const e=document.getElementById(id); e.value=''; });
+  document.getElementById('prk-kelas').dataset.auto = '0';
+  document.getElementById('prk-edit-banner').style.display = 'none';
+  prkSetRusak_('tidak'); prkRenderAspek_(); prkRenderTiket_();
+}
+async function prkSimpan_(){
+  if(PRK.busy) return;
+  const session = getGuruSession();
+  if(!session || !session.token){ requireGuruLogin_(); return; }
+  const nama = document.getElementById('prk-nama').value.trim();
+  if(prkNorm_(nama).length < 2){ prkMsg_('Isi nama siswa.','err'); return; }
+  if(PRK.aspek.some(a=>!PRK.skor[a.kode])){ prkMsg_('Nilai semua aspek (tekan angka 1\u20134 pada tiap aspek).','err'); return; }
+  const payload = {
+    sessionToken: session.token, id: PRK.editId || PRK.draftId, nama: nama,
+    kelas: document.getElementById('prk-kelas').value.trim(),
+    sesi: document.getElementById('prk-sesi').value.trim(),
+    tanggal: document.getElementById('prk-tgl').value,
+    skor: Object.assign({}, PRK.skor), kerusakan: PRK.rusak,
+    jenis: PRK.rusak==='ya' ? PRK.jenisSel.map(i=>PRK.jenisRusak[i]) : [],
+    alasan: document.getElementById('prk-alasan').value.trim(),
+    catatan: document.getElementById('prk-catatan').value.trim()
+  };
+  const btn = document.getElementById('prk-save');
+  PRK.busy = true; btn.disabled = true; btn.textContent = 'Menyimpan...';
+  let res;
+  try{ res = await apiPost_('praktikSimpan', payload, 20000); } finally { PRK.busy = false; btn.disabled = false; btn.textContent = '\ud83d\udcbe Simpan nilai'; }
+  if(!res || !res.ok){
+    if(res && res.error==='session-invalid'){ setGuruSession(null); prkMsg_('Sesi login berakhir, silakan login ulang.','err'); setTimeout(()=>requireGuruLogin_(),1200); return; }
+    prkMsg_(PRK_ERR_[res && res.error] || 'Gagal menyimpan. Periksa koneksi, lalu coba lagi (data form tidak hilang).','err');
+    return;
+  }
+  prkMsg_('Tersimpan: '+nama+' \u2014 '+res.total+' ('+res.predikat+')'+(res.tiketSah?'':' \u00b7 dinilai tanpa tiket, alasan tercatat'),'ok');
+  prkReset_();                                   // form langsung kosong: guru bisa menilai siswa berikutnya
+  document.getElementById('prk-nama').focus();
+  await prkReloadRows_();
+}
+
+/* ---------- Rekap ---------- */
+function prkFiltered_(){
+  const q = prkNorm_(document.getElementById('prk-q').value), fk = document.getElementById('prk-fk').value, fs = document.getElementById('prk-fs').value;
+  return PRK.rows.filter(r=> (!q || prkNorm_(r.Nama).indexOf(q)>=0) && (!fk || r.Kelas===fk) && (!fs || r.Sesi===fs));
+}
+function prkAgg_(a){ const n=a.length; return {n:n, rata:n ? Math.round(a.reduce((x,r)=>x+(Number(r.Total)||0),0)/n*10)/10 : 0, rusak:a.filter(r=>r.Kerusakan==='ya').length}; }
+function prkRenderRekap_(){
+  const fk = document.getElementById('prk-fk'), fs = document.getElementById('prk-fs'), pk = fk.value, ps = fs.value;
+  const ks = {}; PRK.siswa.forEach(s=>{ if(s.Kelas) ks[s.Kelas]=1; }); PRK.rows.forEach(r=>{ if(r.Kelas) ks[r.Kelas]=1; });
+  fk.innerHTML = '<option value="">Semua kelas</option>' + Object.keys(ks).sort().map(k=>'<option value="'+escapeHtml_(k)+'">'+escapeHtml_(k)+'</option>').join('');
+  fk.value = ks[pk] ? pk : '';
+  const ss = {}; PRK.rows.forEach(r=>{ if(r.Sesi) ss[r.Sesi]=1; });
+  fs.innerHTML = '<option value="">Semua sesi</option>' + Object.keys(ss).sort().map(k=>'<option value="'+escapeHtml_(k)+'">'+escapeHtml_(k)+'</option>').join('');
+  fs.value = ss[ps] ? ps : '';
+  document.getElementById('prk-cnt').textContent = PRK.rows.length;
+  prkRenderTable_();
+}
+function prkRenderTable_(){
+  const list = prkFiltered_();
+  const all = prkAgg_(list), tk = prkAgg_(list.filter(r=>r.TiketSah)), nt = prkAgg_(list.filter(r=>!r.TiketSah));
+  const pct = x => x.n ? Math.round(x.rusak*100/x.n)+'%' : '\u2014';
+  document.getElementById('prk-sum').innerHTML =
+    '<div class="gd2-stat"><b>'+all.n+'</b><span>Penilaian (hasil filter)</span><small>rata-rata nilai '+(all.n?all.rata:'\u2014')+'</small></div>'+
+    '<div class="gd2-stat"><b>'+(tk.n?tk.rata:'\u2014')+'</b><span>Rata-rata nilai &mdash; BERTIKET</span><small>'+tk.n+' penilaian &middot; kerusakan '+pct(tk)+'</small></div>'+
+    '<div class="gd2-stat"><b>'+(nt.n?nt.rata:'\u2014')+'</b><span>Rata-rata nilai &mdash; TANPA TIKET</span><small>'+nt.n+' penilaian &middot; kerusakan '+pct(nt)+'</small></div>'+
+    '<div class="gd2-stat"><b>'+all.rusak+'</b><span>Kejadian kerusakan</span><small>dari '+all.n+' penilaian</small></div>';
+  document.getElementById('prk-sumnote').textContent = (tk.n<10 || nt.n<10)
+    ? 'Catatan: jumlah penilaian di salah satu kelompok masih di bawah 10, jadi perbandingan bertiket vs tanpa tiket baru bersifat gambaran awal, belum cukup untuk disimpulkan.'
+    : 'Perbandingan ini deskriptif. Siswa yang bertiket mungkin juga memang lebih siap; gunakan bersama data lain, bukan sebagai bukti sebab-akibat.';
+  const head = '<tr><th>#</th><th>Tanggal</th><th>Nama</th><th>Kelas</th><th>Sesi</th>'+PRK.aspek.map((a,i)=>'<th class="c" title="'+escapeHtml_(a.nama)+'">'+escapeHtml_(PRK_SHORT_[i]||a.kode)+'</th>').join('')+'<th class="c">Nilai</th><th>Predikat</th><th>Tiket</th><th>Hardware</th><th>Penilai</th><th>Aksi</th></tr>';
+  const body = list.length ? list.map((r,i)=>
+    '<tr><td>'+(i+1)+'</td><td>'+escapeHtml_(prkTglIndo_(r.Tanggal))+'</td><td>'+escapeHtml_(r.Nama)+'</td><td>'+escapeHtml_(r.Kelas||'-')+'</td><td>'+escapeHtml_(r.Sesi)+'</td>'+
+    PRK.aspek.map(a=>'<td class="c">'+(Number(r[a.kode])||'-')+'</td>').join('')+
+    '<td class="c"><b>'+r.Total+'</b></td><td><span class="prk-chip '+prkPredCls_(r.Predikat)+'">'+escapeHtml_(r.Predikat)+'</span></td>'+
+    '<td>'+(r.TiketSah?'<span class="prk-chip ok">\u2713 Bertiket</span>':'<span class="prk-chip warn" title="'+escapeHtml_(r.AlasanTanpaTiket)+'">Tanpa tiket</span>')+'</td>'+
+    '<td>'+(r.Kerusakan==='ya'?'<span class="prk-chip bad" title="'+escapeHtml_(r.JenisKerusakan)+'">Rusak</span>':'Aman')+'</td><td>'+escapeHtml_(r.Penilai)+'</td>'+
+    '<td><button type="button" class="prk-mini" onclick="prkEdit_(\''+escapeHtml_(r.Id)+'\')">Ubah</button><button type="button" class="prk-mini" onclick="prkHapus_(\''+escapeHtml_(r.Id)+'\')">Hapus</button></td></tr>').join('')
+    : '<tr><td colspan="'+(12+PRK.aspek.length)+'" style="text-align:center;color:var(--text-dim);padding:18px;">Belum ada penilaian'+(PRK.rows.length?' yang cocok dengan filter':'')+'.</td></tr>';
+  document.getElementById('prk-table').innerHTML = head + body;
+}
+function prkEdit_(id){
+  const r = PRK.rows.find(x=>x.Id===id); if(!r) return;
+  PRK.editId = id; PRK.skor = {}; PRK.aspek.forEach(a=>{ PRK.skor[a.kode] = Number(r[a.kode])||0; });
+  document.getElementById('prk-nama').value = r.Nama; document.getElementById('prk-kelas').value = r.Kelas; document.getElementById('prk-kelas').dataset.auto = '0';
+  document.getElementById('prk-sesi').value = r.Sesi; document.getElementById('prk-tgl').value = r.Tanggal;
+  document.getElementById('prk-alasan').value = r.AlasanTanpaTiket||''; document.getElementById('prk-catatan').value = r.Catatan||'';
+  PRK.rusak = r.Kerusakan==='ya' ? 'ya' : 'tidak';
+  const nm = String(r.JenisKerusakan||'').split(';').map(x=>x.trim()).filter(Boolean);
+  PRK.jenisSel = []; PRK.jenisRusak.forEach((j,i)=>{ if(nm.indexOf(j)>=0) PRK.jenisSel.push(i); });
+  const bn = document.getElementById('prk-edit-banner');
+  bn.innerHTML = '<span>&#9998;&#65039; Mengubah penilaian <b>'+escapeHtml_(r.Nama)+'</b> ('+escapeHtml_(prkTglIndo_(r.Tanggal))+')</span><button type="button" class="prk-mini" onclick="prkReset_()">Batal ubah</button>';
+  bn.style.display = 'flex';
+  prkTab_('nilai'); prkSetRusak_(PRK.rusak); prkRenderAspek_(); prkRenderTiket_();
+  prkMsg_('','');
+  const sc = document.getElementById('screen-praktik'); if(sc) sc.scrollTop = 0;
+}
+async function prkHapus_(id){
+  const r = PRK.rows.find(x=>x.Id===id); if(!r) return;
+  const ok = await showConfirm('Hapus penilaian '+r.Nama+' ('+prkTglIndo_(r.Tanggal)+')? Tindakan ini tidak bisa dibatalkan.', 'Hapus');
+  if(!ok) return;
+  const session = getGuruSession(); if(!session || !session.token){ requireGuruLogin_(); return; }
+  const res = await apiPost_('praktikHapus', {sessionToken:session.token, id:id}, 20000);
+  if(res && res.ok){ prkMsg_('Penilaian dihapus.','ok'); await prkReloadRows_(); }
+  else prkMsg_(PRK_ERR_[res && res.error] || 'Gagal menghapus. Coba lagi.','err');
+}
+function prkCsv_(){
+  const list = prkFiltered_();
+  if(!list.length){ prkMsg_('Tidak ada data untuk diunduh.','err'); return; }
+  const cols = ['Tanggal','Nama','Kelas','Sesi'].concat(PRK.aspek.map(a=>a.nama), ['Nilai','Predikat','Tiket','Alasan tanpa tiket','Kerusakan','Jenis kerusakan','Catatan','Penilai']);
+  const lines = [cols.map(guruCsvCell_).join(';')];
+  list.forEach(r=>{
+    lines.push([r.Tanggal, r.Nama, r.Kelas, r.Sesi].concat(PRK.aspek.map(a=>Number(r[a.kode])||''), [r.Total, r.Predikat, r.TiketSah?'Bertiket':'Tanpa tiket', r.AlasanTanpaTiket, r.Kerusakan==='ya'?'Rusak':'Aman', r.JenisKerusakan, r.Catatan, r.Penilai]).map(guruCsvCell_).join(';'));
+  });
+  const blob = new Blob(['\uFEFF'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const sek = String((getGuruSession()||{}).sekolah||'sekolah').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'praktik-hardware-'+sek+'-'+prkToday_()+'.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ---------- Cetak ---------- */
+function prkPrint_(html, landscape){
+  let pa = document.getElementById('print-area');
+  if(!pa){ pa = document.createElement('div'); pa.id = 'print-area'; document.body.appendChild(pa); }
+  pa.innerHTML = '<style>@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:12mm}</style>'+html;
+  document.body.classList.add('print-praktik');
+  const done = ()=>{ document.body.classList.remove('print-praktik'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(()=>window.print(), 80);
+}
+function prkHead_(judul, sub){
+  const sesi = getGuruSession() || {};
+  return '<div class="prk-ph"><h1>'+escapeHtml_(judul)+'</h1><div>'+escapeHtml_(sesi.sekolah||'')+'</div>'+(sub?'<div>'+escapeHtml_(sub)+'</div>':'')+'</div>';
+}
+function prkSign_(){
+  const sesi = getGuruSession() || {};
+  return '<div class="prk-sign"><div>Dicetak: '+escapeHtml_(prkTglIndo_(prkToday_()))+'<br>Guru Penilai,<br><br><br><br><b>'+escapeHtml_(sesi.nama||'................................')+'</b></div></div>';
+}
+function prkLegend_(){
+  return '<div style="margin:4px 0;">Skala: '+PRK.skala.map((t,i)=>(i+1)+' = '+escapeHtml_(t)).join(' &nbsp;|&nbsp; ')+'. Nilai = jumlah (bobot &times; skor &divide; 4).</div>';
+}
+function prkCetakRekap_(){
+  const list = prkFiltered_();
+  if(!list.length){ prkMsg_('Tidak ada data untuk dicetak.','err'); return; }
+  const fk = document.getElementById('prk-fk').value, fs = document.getElementById('prk-fs').value;
+  const sub = [fk?('Kelas '+fk):'Semua kelas', fs?('Sesi: '+fs):'Semua sesi'].join(' \u00b7 ');
+  const head = '<tr><th class="c">No</th><th>Tanggal</th><th>Nama</th><th>Kelas</th>'+PRK.aspek.map((a,i)=>'<th class="c">'+escapeHtml_(PRK_SHORT_[i]||a.kode)+'<br>('+a.bobot+'%)</th>').join('')+'<th class="c">Nilai</th><th>Predikat</th><th>Tiket</th><th>Hardware</th></tr>';
+  const body = list.map((r,i)=>'<tr><td class="c">'+(i+1)+'</td><td>'+escapeHtml_(prkTglIndo_(r.Tanggal))+'</td><td>'+escapeHtml_(r.Nama)+'</td><td>'+escapeHtml_(r.Kelas||'-')+'</td>'+
+    PRK.aspek.map(a=>'<td class="c">'+(Number(r[a.kode])||'-')+'</td>').join('')+'<td class="c"><b>'+r.Total+'</b></td><td>'+escapeHtml_(r.Predikat)+'</td><td>'+(r.TiketSah?'Bertiket':'Tanpa tiket')+'</td><td>'+(r.Kerusakan==='ya'?'Rusak: '+escapeHtml_(r.JenisKerusakan):'Aman')+'</td></tr>').join('');
+  prkPrint_('<div class="prk-sheet">'+prkHead_('REKAP PENILAIAN PRAKTIK HARDWARE', sub)+prkLegend_()+'<table class="prk-pt"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'+prkSign_()+'</div>', true);
+}
+function prkKelasTerpilih_(){ return document.getElementById('prk-fk').value; }
+function prkCetakKelas_(){
+  const kelas = prkKelasTerpilih_();
+  if(!kelas){ prkMsg_('Pilih dulu kelas pada filter Kelas.','err'); return; }
+  const names = PRK.siswa.filter(s=>s.Kelas===kelas).map(s=>s.Nama);
+  const rows = names.concat(['','','']);
+  const head = '<tr><th class="c">No</th><th>Nama siswa</th>'+PRK.aspek.map((a,i)=>'<th class="c">'+escapeHtml_(PRK_SHORT_[i]||a.kode)+'<br>('+a.bobot+'%)</th>').join('')+'<th class="c">Hardware<br>(Aman / Rusak)</th><th>Catatan</th><th class="c">Paraf</th></tr>';
+  const body = rows.map((n,i)=>'<tr style="height:26px;"><td class="c">'+(i+1)+'</td><td>'+escapeHtml_(n)+'</td>'+PRK.aspek.map(()=>'<td></td>').join('')+'<td class="c"><span class="prk-box"></span>Aman &nbsp; <span class="prk-box"></span>Rusak</td><td style="min-width:110px;"></td><td style="width:50px;"></td></tr>').join('');
+  prkPrint_('<div class="prk-sheet">'+prkHead_('DAFTAR PENILAIAN PRAKTIK HARDWARE \u2014 Kelas '+kelas, 'Sesi: ............................   Tanggal: ....................')+prkLegend_()+'<table class="prk-pt"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'+prkSign_()+'</div>', true);
+}
+function prkLembarSiswa_(nama, kelas){
+  const aspek = PRK.aspek.map((a,i)=>'<tr style="height:34px;"><td class="c">'+(i+1)+'</td><td><b>'+escapeHtml_(a.nama)+'</b><br><span style="font-size:10px;">'+escapeHtml_(a.petunjuk)+'</span></td><td class="c">'+a.bobot+'%</td>'+
+    [1,2,3,4].map(()=>'<td class="c"><span class="prk-box"></span></td>').join('')+'</tr>').join('');
+  return '<div class="prk-sheet">'+prkHead_('LEMBAR PENILAIAN PRAKTIK HARDWARE','')+
+    '<div class="prk-kv"><b>Nama</b><i>'+escapeHtml_(nama||'')+'</i><b style="min-width:50px;">Kelas</b><i>'+escapeHtml_(kelas||'')+'</i></div>'+
+    '<div class="prk-kv"><b>Sesi</b><i></i><b style="min-width:50px;">Tanggal</b><i></i></div>'+
+    '<div class="prk-kv"><b>Tiket</b><span class="prk-box"></span>Bertiket &nbsp; <span class="prk-box"></span>Tanpa tiket, alasan: <i></i></div>'+
+    prkLegend_()+
+    '<table class="prk-pt"><tr><th class="c">No</th><th>Aspek</th><th class="c">Bobot</th>'+PRK.skala.map((t,i)=>'<th class="c">'+(i+1)+'<br><span style="font-weight:400;font-size:9px;">'+escapeHtml_(t)+'</span></th>').join('')+'</tr>'+aspek+'</table>'+
+    '<div class="prk-kv"><b>Nilai</b><i style="max-width:120px;"></i><span>(hitung otomatis saat diinput)</span></div>'+
+    '<div style="margin-top:8px;"><b>Kondisi hardware setelah praktik</b></div>'+
+    '<div style="margin:4px 0;"><span class="prk-box"></span>Aman &nbsp;&nbsp; <span class="prk-box"></span>Ada kerusakan:</div>'+
+    '<div style="margin:2px 0 6px 18px;">'+PRK.jenisRusak.map(j=>'<span class="prk-nw"><span class="prk-box"></span>'+escapeHtml_(j)+'</span>').join(' &nbsp; ')+'</div>'+
+    '<div style="margin-top:8px;"><b>Catatan</b></div><div class="prk-line"></div><div class="prk-line"></div><div class="prk-line"></div>'+
+    prkSign_()+'</div>';
+}
+function prkCetakLembar_(){
+  const kelas = prkKelasTerpilih_();
+  const sheets = kelas ? PRK.siswa.filter(s=>s.Kelas===kelas).map(s=>prkLembarSiswa_(s.Nama, s.Kelas)) : [];
+  if(!sheets.length) sheets.push(prkLembarSiswa_('', kelas||''));
+  prkPrint_(sheets.join(''), false);
+}
+
 function logoutGuru(){
   setGuruSession(null);
   showScreen('screen-menu');
@@ -4704,6 +5143,7 @@ const GURU_COLS_ = {
     ['Skor Sertifikasi', r=>guruScore_(r.SkorSertifikasi,100)],
     ['Reputasi', r=>guruScore_(r.RepScore,100)],
     ['Omzet Cabang', r=>rupiah(Number(r.Omzet)||0)],
+      ['Laba Cabang', r=>(r.LabaCabang===''||r.LabaCabang==null)?'\u2014':rupiah(Number(r.LabaCabang)||0)],
     ['Predikat', r=>escapeHtml_(r.PredikatAkhir||'-')],
     ['Tahap', r=>guruChip_(r.Tahap||'-', r.Tahap==='selesai'?'ok':'warn')],
     ['Hardware', r=>guruHw_(r)?guruChip_('Boleh Praktik \u2713','ok'):guruChip_('Belum','warn')],
@@ -4859,12 +5299,12 @@ function guruCsvCell_(v){
 }
 function guruExport_(){
   if(!guruView_.length) return;
-  const head = ['Nama','Kelas','Sekolah','Tanggal','Tier','Skor Sertifikasi','Reputasi','Omzet Cabang','Predikat','Tahap','Boleh Praktik Hardware','XP','Bintang','Pemahaman (%)','K3 benar 1x','Komponen benar 1x','Rata2 waktu jawab (dtk)','Topik sulit'];
+  const head = ['Nama','Kelas','Sekolah','Tanggal','Tier','Skor Sertifikasi','Reputasi','Omzet Cabang','Laba Cabang','Predikat','Tahap','Boleh Praktik Hardware','XP','Bintang','Pemahaman (%)','K3 benar 1x','Komponen benar 1x','Rata2 waktu jawab (dtk)','Topik sulit'];
   const lines = [head.map(guruCsvCell_).join(';')];
   guruView_.forEach(r=>{
     const p = guruPct_(r), d = guruDate_(r);
     const k3 = Number(r.K3Soal)||0, id = Number(r.IdSoal)||0;
-    lines.push([r.Nama, canonKelas_(r.Kelas), r.Sekolah, d? d.toISOString().slice(0,10) : '', r.Tier, Number(r.SkorSertifikasi)||0, Number(r.RepScore)||0, Number(r.Omzet)||0,
+    lines.push([r.Nama, canonKelas_(r.Kelas), r.Sekolah, d? d.toISOString().slice(0,10) : '', r.Tier, Number(r.SkorSertifikasi)||0, Number(r.RepScore)||0, Number(r.Omzet)||0, (r.LabaCabang===''||r.LabaCabang==null)?'':(Number(r.LabaCabang)||0),
       r.PredikatAkhir||'', r.Tahap||'', guruHw_(r)?'Ya':'Tidak', Number(r.XP)||0, Number(r.BintangTerbaik)||0, p===null?'':p,
       k3?(Number(r.K3BenarPertama)||0)+'/'+k3:'', id?(Number(r.IdBenarPertama)||0)+'/'+id:'', Number(r.RataDetikJawab)||'',
       String(r.SoalSulit||'').split(',').filter(Boolean).map(guruTopicName_).join(' | ')].map(guruCsvCell_).join(';'));
@@ -9182,12 +9622,12 @@ function renderDDDock_(){
   if(c.type==='build'){
     PAKET_BUNDLE.forEach((pkg,n)=>{
       const m=STK_META[pkg.id]||STK_META.p_ketik;
-      const st=(dd.isBranch&&branch)?(branch.stock[pkg.id]||0):null;
+      const st=(dd.isBranch&&dd.avail)?(dd.avail[pkg.id]||0):null, hp=dd.isBranch?pkgJual_(pkg):pkg.price;
       const b=document.createElement('button'); b.type='button';
       b.className='dd-opt '+m.cls+(st===0?' out':'');
-      b.setAttribute('aria-label', pkg.name+', '+rupiah(pkg.price)+(st==null?'':(st>0?', stok '+st:', stok habis')));
+      b.setAttribute('aria-label', pkg.name+', '+rupiah(hp)+(st==null?'':(st>0?', stok '+st:', stok habis')));
       b.innerHTML='<span class="k">'+(n+1)+'</span><span class="o-pc">'+m.icon+'</span>'+
-        '<span class="o-txt"><span class="o-name">'+pkg.name+'</span><small>'+rupiah(pkg.price)+'</small></span>'+
+        '<span class="o-txt"><span class="o-name">'+pkg.name+'</span><small>'+rupiah(hp)+'</small></span>'+
         (st==null?'':'<span class="o-stk '+(st===0?'out':st===1?'low':'')+'">'+(st===0?'HABIS':'STOK \u00D7'+st)+'</span>');
       b.onclick=()=>fulfillBuild(i,pkg); box.appendChild(b);
       stkTryImg_(b.querySelector('.o-pc'), m.art);
@@ -9266,7 +9706,8 @@ function fulfillTrouble(i,oi){
   const a=dd.active[i]; if(!a) return;
   const c=a.cust;
   if(oi===c.case.correct){
-    ddLog(c.name+' — diagnosis tepat, masalah teratasi!', true);
+    if(dd.isBranch) dd.servis=(dd.servis||0)+BRANCH_FEE_SERVIS;
+    ddLog(c.name+' — diagnosis tepat, masalah teratasi!'+(dd.isBranch?' +'+rupiah(BRANCH_FEE_SERVIS)+' jasa':''), true);
     dd.rep += 12;
     dd.served++;
     removeCustomer(i);
@@ -9297,12 +9738,14 @@ function finishDDLevel(){
       '<div class="report-item"><div class="val">'+pct+'%</div><div class="lbl">Reputasi level ini</div></div>'+
     '</div>';
   dsfx(pct>=50?'win':'lose');
+  { const nb=document.getElementById('ddres-next'); if(nb) nb.textContent='Lanjut'; const tb=document.querySelector('#screen-ddresult .topbar span'); if(tb) tb.textContent='HASIL LEVEL'; }
   S.repScore = Math.round(((S.repScore||0)*dd.levelIdx + pct)/(dd.levelIdx+1));
   S.b2 = {level:dd.levelIdx+1};   // level ini sudah beres; resume mulai dari level berikutnya
   saveGame();
   showScreen('screen-ddresult');
 }
 function afterDDResult(){
+  if(dd && dd.isBranch){ afterBranchDay_(); return; }
   if(dd.levelIdx+1 < DD_LEVELS.length){
     startDDLevel(dd.levelIdx+1);
   }else{
@@ -9320,6 +9763,19 @@ function afterDDResult(){
 let branch=null;
 /* Modal cabang: dari 8 jt (nilai 0) sampai 20 jt (nilai 100). Paket Render (15,5 jt) baru terbeli kalau rata-rata nilai >= ~63. Ubah angka di sini untuk menyetel keseimbangan. */
 const BRANCH_MODAL_MIN = 8000000, BRANCH_MODAL_MAX = 20000000;
+/* ===== EKONOMI CABANG: 3 hari, harga beli vs jual, biaya operasional, laba-rugi ===== */
+const BRANCH_DAYS = 3;
+const BRANCH_OPS = 500000;           // biaya operasional (sewa, listrik, gaji) per hari
+const BRANCH_FEE_SERVIS = 150000;    // jasa servis: tanpa stok, tanpa HPP
+const BRANCH_OBRAL = 0.7;            // stok sisa di akhir hari terakhir diobral 70% dari harga beli
+const BRANCH_MARGIN = {p_ketik:0.12, p_desain:0.18, p_gaming:0.22, p_render:0.25};   // laris = untung tipis; mahal = untung besar tapi lambat laku
+function pkgJual_(p){ return Math.round(p.price*(1+(BRANCH_MARGIN[p.id]||0.15))/10000)*10000; }
+function stk0_(){ return {p_ketik:0,p_desain:0,p_gaming:0,p_render:0}; }
+function stkHave_(id){ return (branch.stock[id]||0)+(branch.base[id]||0); }
+function stkSave_(){
+  S.b3 = {day:branch.day, kas:branch.budget, modal0:branch.modal0, base:Object.assign({},branch.base), stock:Object.assign({},branch.stock), hist:branch.hist.slice(), omzetTot:branch.omzetTot};
+  saveGame();
+}
 function stkModal_(){
   const r = Math.max(0, Math.min(1, ((S.certScore||0)+(S.repScore||0))/200));
   return Math.round((BRANCH_MODAL_MIN + r*(BRANCH_MODAL_MAX-BRANCH_MODAL_MIN))/100000)*100000;
@@ -9331,14 +9787,18 @@ function stkVipPkg_(budget){
   return pick;
 }
 function showStockScreen(){
-  const modal = stkModal_();
-  branch = {budget:modal, stock:{p_ketik:0,p_desain:0,p_gaming:0,p_render:0}};
-  if(S.b3 && S.b3.stock){   // pulihkan belanja stok yang sudah dipilih (selama muat dalam budget)
-    const st = Object.assign({}, branch.stock, S.b3.stock);
+  const sv = (S.b3 && S.b3.day) ? S.b3 : null;           // format baru: 3 hari berturut-turut
+  const kas = sv ? sv.kas : stkModal_();
+  branch = {day: sv?sv.day:1, budget:kas, modal0: sv?sv.modal0:kas, base:Object.assign(stk0_(), sv && sv.base), stock:stk0_(),
+            hist:(sv && sv.hist) ? sv.hist.slice() : [], omzetTot: sv ? (sv.omzetTot||0) : 0};
+  const saved = sv ? sv.stock : (S.b3 && S.b3.stock);     // format lama hanya menyimpan {stock}
+  if(saved){   // pulihkan belanja stok yang sudah dipilih (selama muat dalam kas)
+    const st = Object.assign({}, branch.stock, saved);
     let sp=0; PAKET_BUNDLE.forEach(p=>{ sp += (st[p.id]||0)*p.price; });
-    if(sp<=modal) branch.stock = st;
+    if(sp<=kas) branch.stock = st;
   }
-  document.getElementById('stock-budget').textContent = rupiah(modal);
+  document.getElementById('stock-budget').textContent = rupiah(kas);
+  { const lb=document.getElementById('stock-budget').previousElementSibling; if(lb) lb.textContent = branch.day>1 ? 'Kas hari ini' : 'Modal awal'; }
   renderStockList();
   showScreen('screen-stock');
   stkSay_(stkAdvice_('open'));
@@ -9415,20 +9875,23 @@ function stkSay_(txt){            // mengetik satu huruf demi satu huruf
 }
 function stkAdvice_(act,p){
   const left=branch.budget-stkSpent_(), minP=Math.min.apply(null,PAKET_BUNDLE.map(x=>x.price));
-  let total=0; PAKET_BUNDLE.forEach(x=>{ total+=branch.stock[x.id]||0; });
-  if(act==='locked') return p.name+' harganya '+rupiah(p.price)+'. Modalmu belum sampai segitu, Dek.';
-  if(act==='deny')   return 'Sisa anggaranmu nggak cukup buat itu. Kurangi paket lain dulu, ya.';
-  if(total===0) return act==='sub' ? 'Gudangmu kosong lagi nih. Pilih lagi, Dek.' : 'Selamat datang! Modalmu '+rupiah(branch.budget)+'. Mau stok apa buat cabang?';
-  if(left<minP) return 'Sisa '+rupiah(left)+' sudah nggak cukup beli paket lagi. Yuk, buka toko!';
-  const vp=stkVipPkg_(branch.budget);
-  if(!(branch.stock[vp.id]>0)){
-    return vp.price<=left
-      ? 'Di akhir shift ada pelanggan VIP yang cari '+vp.name+'. Sisihkan satu, ya, Dek.'
-      : 'Pelanggan VIP nanti cari '+vp.name+'. Sisa modalmu belum cukup, kurangi stok lain kalau mau melayaninya.';
+  let total=0; PAKET_BUNDLE.forEach(x=>{ total+=stkHave_(x.id); });
+  if(act==='locked') return p.name+' harganya '+rupiah(p.price)+'. Kasmu belum sampai segitu, Dek.';
+  if(act==='deny')   return 'Sisa kasmu nggak cukup buat itu. Kurangi paket lain dulu, ya.';
+  if(total===0) return act==='sub' ? 'Gudangmu kosong lagi nih. Pilih lagi, Dek.' :
+    'Hari ke-'+branch.day+' dari '+BRANCH_DAYS+'. Kasmu '+rupiah(branch.budget)+'. Harga jual lebih tinggi dari harga beli, tapi tiap hari ada biaya operasional '+rupiah(BRANCH_OPS)+'. Stok yang nggak laku bikin modal mengendap!';
+  if(left<minP) return 'Sisa kas '+rupiah(left)+' sudah nggak cukup beli paket lagi. Yuk, buka toko!';
+  if(branch.day===BRANCH_DAYS){
+    const vp=stkVipPkg_(branch.budget);
+    if(!(stkHave_(vp.id)>0)){
+      return vp.price<=left
+        ? 'Hari terakhir: ada pelanggan VIP yang cari '+vp.name+'. Sisihkan satu, ya, Dek. Ingat, stok sisa di akhir diobral 70%.'
+        : 'Pelanggan VIP nanti cari '+vp.name+'. Sisa kasmu belum cukup, kurangi stok lain kalau mau melayaninya.';
+    }
   }
-  if(!(branch.stock.p_ketik>0)) return 'Paket Ketik paling sering dicari pelanggan lho. Yakin nggak ambil?';
-  if(act==='add' && total===1) return 'Pilihan aman! Paket Ketik paling laris. Mau tambah variasi?';
-  return 'Mantap! Stok yang bervariasi bikin lebih banyak pelanggan terlayani.';
+  if(!(stkHave_('p_ketik')>0)) return 'Paket Ketik paling sering dicari pelanggan lho, tapi untungnya tipis. Yakin nggak ambil?';
+  if(act==='add' && total===1) return 'Pilihan aman! Paket Ketik laris tapi untung tipis. Paket mahal untungnya lebih besar, tapi lebih lama lakunya.';
+  return 'Mantap! Stok yang pas dengan pelanggan = untung. Stok berlebih = modal mengendap.';
 }
 function stkBoxesHtml_(q){
   if(!q) return '';
@@ -9470,14 +9933,15 @@ function renderStockList(){
   const vipPkg=stkVipPkg_(branch.budget);
   let total=0;
   PAKET_BUNDLE.forEach((p,i)=>{
-    const q=branch.stock[p.id]||0; total+=q;
+    const q=branch.stock[p.id]||0, bs=branch.base[p.id]||0; total+=q+bs;
     const card=box.querySelector('[data-id="'+p.id+'"]'); if(!card) return;
     const m=STK_META[p.id]||STK_META.p_ketik;
     const locked = p.price>branch.budget;          // harga di atas seluruh modal -> tidak mungkin terbeli
     const qEl=card.querySelector('.stk-qty');
     if(qEl.textContent!==String(q)){ qEl.textContent=q; qEl.classList.remove('bump'); void qEl.offsetWidth; qEl.classList.add('bump'); }
-    card.querySelector('.stk-sub2').textContent = q? 'Subtotal '+rupiah(q*p.price) : (locked?'Modal belum cukup':'Belum dipilih');
-    card.querySelector('.stk-badge').textContent = locked ? 'TERKUNCI' : (p.id===vipPkg.id ? 'VIP' : m.badge);
+    card.querySelector('.stk-sub2').textContent = (q? 'Subtotal '+rupiah(q*p.price) : (locked?'Modal belum cukup':'Belum dipilih')) + (bs? ' \u00b7 Sisa kemarin \u00d7'+bs : '');
+    card.querySelector('.stk-price').innerHTML = 'Beli '+rupiah(p.price)+'<small>/unit</small><br><small>Jual '+rupiah(pkgJual_(p))+' \u00b7 untung '+rupiah(pkgJual_(p)-p.price)+'</small>';
+    card.querySelector('.stk-badge').textContent = locked ? 'TERKUNCI' : ((branch.day===BRANCH_DAYS && p.id===vipPkg.id) ? 'VIP' : m.badge);
     card.querySelector('.stk-boxes').innerHTML = stkBoxesHtml_(q);
     card.classList.toggle('has', q>0);
     card.classList.toggle('locked', locked && q===0);
@@ -9515,21 +9979,26 @@ function adjStock(id,delta){
   if(delta<0 && !(branch.stock[id]>0)){ stkShake_(card); return; }
   branch.stock[id] = Math.max(0, branch.stock[id]+delta);
   try{ playSfx('beep'); }catch(e){}
-  S.b3 = {stock:Object.assign({}, branch.stock)}; saveGame();
+  stkSave_();
   renderStockList();
   stkSay_(stkAdvice_(delta>0?'add':'sub',p));
 }
 function startBranchShift(){
-  const totalStock = Object.values(branch.stock).reduce((a,b)=>a+b,0);
-  if(totalStock===0){ stkShake_(document.getElementById('stk-go')); stkShake_(document.getElementById('stk-wallet')); return; }
-  const cfg = {n:'Cabang', slots:2, patience:30, customers:7, troubleRatio:0.25, vip:true};
+  const have = PAKET_BUNDLE.reduce((a,p)=>a+stkHave_(p.id),0);
+  if(have===0){ stkShake_(document.getElementById('stk-go')); stkShake_(document.getElementById('stk-wallet')); return; }
+  const last = branch.day===BRANCH_DAYS;
+  const cfg = {n:'Hari '+branch.day, slots:2, patience:30, customers:last?6:5, troubleRatio:0.25, vip:last};
+  const avail = {}; PAKET_BUNDLE.forEach(p=>{ avail[p.id]=stkHave_(p.id); });
   branch.dd = {
-    cfg, queue: makeCustomerQueue(cfg), active:[], served:0, missed:0, complaints:0, rep:0, logs:[], omzet:0,
+    cfg, queue: makeCustomerQueue(cfg), active:[], served:0, missed:0, complaints:0, rep:0, logs:[],
+    omzet:0, hpp:0, servis:0, nJual:0, habis:0, avail, kasAwal:branch.budget, beli:stkSpent_()
   };
   dd = branch.dd; dd.levelIdx=99; dd.isBranch=true;
-  { const vp=stkVipPkg_(branch.budget); dd.queue.forEach(c=>{ if(c.vip && c.type==='build'){ c.purpose=vp.purpose; c.budget=Math.round(vp.price*1.1); } }); }
+  // Anggaran pelanggan mengikuti HARGA JUAL (bukan harga beli), jadi paket yang tepat selalu terjangkau.
+  dd.queue.forEach(c=>{ if(c.type==='build'){ const pk=PAKET_BUNDLE.find(p=>p.purpose===c.purpose); c.budget=Math.round(pkgJual_(pk)*1.05); } });
+  if(last){ const vp=stkVipPkg_(branch.budget); dd.queue.forEach(c=>{ if(c.vip && c.type==='build'){ c.purpose=vp.purpose; c.budget=Math.round(pkgJual_(vp)*1.05); } }); }
   for(let i=0;i<cfg.slots;i++) pullNextCustomer();
-  document.getElementById('dd-level').textContent='Cabang Sendiri';
+  document.getElementById('dd-level').textContent='Cabang \u00b7 Hari '+branch.day+'/'+BRANCH_DAYS;
   document.getElementById('dd-rep').textContent='0';
   showScreen('screen-dinerdash');
   renderDD();
@@ -9548,29 +10017,85 @@ function ddTickBranch(){
 }
 function fulfillBuildBranch(i,pkg){
   const a=dd.active[i]; if(!a) return;
-  const c=a.cust;
-  if(pkg.purpose===c.purpose && pkg.price<=c.budget){
-    if(branch.stock[pkg.id]>0){
-      branch.stock[pkg.id]--;
+  const c=a.cust, jual=pkgJual_(pkg);
+  if(pkg.purpose===c.purpose && jual<=c.budget){
+    if(dd.avail[pkg.id]>0){
+      dd.avail[pkg.id]--;
       dd.rep += (c.vip?20:10)+ddVipTip_(a);
-      dd.served++; dd.omzet += pkg.price;
-      ddLog(c.name+' dilayani dengan '+pkg.name+'. +'+rupiah(pkg.price), true);
+      dd.served++; dd.nJual++; dd.omzet += jual; dd.hpp += pkg.price;
+      ddLog(c.name+' dilayani dengan '+pkg.name+'. +'+rupiah(jual)+' (untung '+rupiah(jual-pkg.price)+')', true);
       removeCustomer(i);
     }else{
+      dd.habis++;
       ddLog('Stok '+pkg.name+' habis! '+c.name+' kecewa.', false);
       dd.rep = Math.max(0,dd.rep-6);
       document.getElementById('dd-rep').textContent=dd.rep;
     }
   }else{
     dd.rep = Math.max(0,dd.rep-5);
-    ddLog(c.name+' komplain — tidak sesuai.', false);
+    ddLog(c.name+' komplain \u2014 tidak sesuai.', false);
     document.getElementById('dd-rep').textContent=dd.rep;
   }
 }
 function finishBranchShift(){
-  S.branchOmzet = dd.omzet;
-  S.stage='done'; saveGame();
-  showEnding();
+  const b = branch, d = dd, last = b.day===BRANCH_DAYS, R = rupiah;
+  const minP = Math.min.apply(null,PAKET_BUNDLE.map(x=>x.price));
+  const leftover = {}; let sisaNilai = 0, sisaUnit = 0;
+  PAKET_BUNDLE.forEach(p=>{ const q=d.avail[p.id]||0; leftover[p.id]=q; sisaNilai += q*p.price; sisaUnit += q; });
+  const obral = last ? Math.round(sisaNilai*BRANCH_OBRAL) : 0;
+  const untungKotor = d.omzet - d.hpp + d.servis;
+  let laba = untungKotor - BRANCH_OPS;
+  if(last) laba += obral - sisaNilai;                       // kerugian karena stok sisa diobral
+  let kasAkhir = Math.max(0, d.kasAwal - d.beli + d.omzet + d.servis - BRANCH_OPS + obral);
+  let talangan = 0;
+  if(!last && sisaUnit===0 && kasAkhir<minP){ talangan = minP-kasAkhir; kasAkhir = minP; }   // cegah macet total: dana talangan koperasi
+  b.hist.push({day:b.day, omzet:d.omzet, hpp:d.hpp, servis:d.servis, ops:BRANCH_OPS, laba:laba, kas:kasAkhir, sisa:sisaNilai, habis:d.habis, pergi:d.missed});
+  b.omzetTot += d.omzet + d.servis;
+  b.lastReport = {laba:laba, kasAkhir:kasAkhir, leftover:leftover, last:last};
+  // simpan kemajuan SEKARANG supaya refresh/keluar di layar laporan tidak mengulang hari ini
+  if(last){
+    const total = b.hist.reduce((a,h)=>a+h.laba,0);
+    S.branchOmzet = b.omzetTot; S.branchLaba = total; S.branchHari = BRANCH_DAYS;
+    S.branchLabaHarian = b.hist.map(h=>h.laba).join(',');
+    S.b3 = null; S.stage='done'; saveGame();
+  }else{
+    S.b3 = {day:b.day+1, kas:kasAkhir, modal0:b.modal0, base:leftover, stock:stk0_(), hist:b.hist.slice(), omzetTot:b.omzetTot}; saveGame();
+  }
+  const cell = (v,l,color)=>'<div class="report-item"><div class="val"'+(color?' style="color:'+color+'"':'')+'>'+v+'</div><div class="lbl">'+l+'</div></div>';
+  const tips = [];
+  if(d.habis>0) tips.push(d.habis+' kali pelanggan meminta paket yang stoknya habis, penjualan terlewat. Siapkan lebih banyak stok untuk paket yang laris.');
+  if(d.missed>0) tips.push(d.missed+' pelanggan pergi karena menunggu terlalu lama atau stok tidak ada.');
+  if(!last && sisaNilai>0) tips.push('Stok sisa senilai '+R(sisaNilai)+' jadi modal yang mengendap. Sesuaikan belanja dengan pelanggan yang datang.');
+  if(last && sisaNilai>0) tips.push('Stok sisa senilai '+R(sisaNilai)+' diobral 70% (dapat '+R(obral)+'), rugi '+R(sisaNilai-obral)+'.');
+  if(untungKotor < BRANCH_OPS) tips.push('Untung kotor hari ini ('+R(untungKotor)+') belum menutup biaya operasional '+R(BRANCH_OPS)+'. Belum balik modal harian (BEP).');
+  if(talangan>0) tips.push('Kasmu hampir habis. Koperasi sekolah memberi dana talangan '+R(talangan)+' supaya toko bisa buka lagi.');
+  if(!tips.length) tips.push('Belanja stokmu pas dengan kebutuhan pelanggan. Pertahankan!');
+  let html = '<h2>Laporan Hari ke-'+b.day+' dari '+BRANCH_DAYS+'</h2><div class="report-grid">'+
+    cell(R(d.omzet),'Penjualan PC ('+d.nJual+' unit)')+
+    cell(R(d.servis),'Jasa servis')+
+    cell('\u2212'+R(d.hpp),'Modal barang terjual (HPP)')+
+    cell('\u2212'+R(BRANCH_OPS),'Biaya operasional')+
+    cell((laba<0?'\u2212':'')+R(Math.abs(laba)),'Laba bersih hari ini', laba<0?'#ff7a6b':'#3ed6a0')+
+    cell(R(kasAkhir),last?'Kas akhir (setelah obral)':'Kas untuk besok')+
+  '</div>'+tips.map(t=>'<p style="margin:8px 2px;font-size:13px;line-height:1.45;">\uD83D\uDCA1 '+t+'</p>').join('');
+  if(last){
+    const total = b.hist.reduce((a,h)=>a+h.laba,0), roi = b.modal0? Math.round(total*100/b.modal0) : 0;
+    html += '<h3 style="margin:14px 0 6px;">Ringkasan '+BRANCH_DAYS+' hari</h3><div class="report-grid">'+
+      b.hist.map(h=>cell((h.laba<0?'\u2212':'')+R(Math.abs(h.laba)),'Laba hari ke-'+h.day, h.laba<0?'#ff7a6b':'')).join('')+
+      cell((total<0?'\u2212':'')+R(Math.abs(total)),'Total laba bersih', total<0?'#ff7a6b':'#3ed6a0')+
+      cell(roi+'%','Imbal hasil terhadap modal awal '+R(b.modal0))+
+    '</div><p style="margin:8px 2px;font-size:13px;line-height:1.45;">\uD83E\uDD14 Renungkan: kalau diulang dari awal, paket apa yang akan kamu beli lebih banyak atau lebih sedikit, dan kenapa?</p>';
+  }
+  document.getElementById('ddresult-body').innerHTML = html;
+  const btn = document.getElementById('ddres-next'); if(btn) btn.textContent = last ? 'Lihat Hasil Akhir' : 'Lanjut ke Hari ke-'+(b.day+1);
+  dsfx(laba>=0?'win':'lose');
+  { const tb=document.querySelector('#screen-ddresult .topbar span'); if(tb) tb.textContent='LAPORAN HARIAN CABANG'; }
+  showScreen('screen-ddresult');
+  { const sc=document.getElementById('screen-ddresult'); if(sc) sc.scrollTop=0; }
+}
+function afterBranchDay_(){
+  if(branch && branch.lastReport && branch.lastReport.last) showEnding();
+  else showStockScreen();
 }
 function afterBranchOnboard(){}
 
@@ -9591,7 +10116,7 @@ function renderEndingReport(){
   document.getElementById('report-grid').innerHTML =
     '<div class="report-item"><div class="val">'+S.certScore+'</div><div class="lbl">Nilai Sertifikasi ('+tierLabel+')</div></div>'+
     '<div class="report-item"><div class="val">'+S.repScore+'</div><div class="lbl">Reputasi Magang</div></div>'+
-    '<div class="report-item"><div class="val">'+rupiah(S.branchOmzet||0)+'</div><div class="lbl">Omzet Cabang</div></div>'+
+    '<div class="report-item"><div class="val">'+(S.branchLaba!=null ? (S.branchLaba<0?'\u2212':'')+rupiah(Math.abs(S.branchLaba))+'</div><div class="lbl">Laba Bersih Cabang ('+(S.branchHari||3)+' hari) \u00b7 omzet '+rupiah(S.branchOmzet||0) : rupiah(S.branchOmzet||0)+'</div><div class="lbl">Omzet Cabang')+'</div></div>'+
     '<div class="report-item"><div class="val">'+rank+'</div><div class="lbl">Predikat Akhir</div></div>'+
     '<div class="report-item"><div class="val" style="font-size:15px">'+readiness.status+'</div><div class="lbl">Status Kesiapan Praktik</div></div>'+
     '<div class="report-item"><div class="val" style="font-size:14px">'+(S.certPin||'-')+'</div><div class="lbl">PIN Sertifikasi</div></div>';
